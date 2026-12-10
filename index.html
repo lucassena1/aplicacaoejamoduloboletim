@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Análise EJA - N1 do 4º Bimestre e Médias do 3º Trimestre</title>
+  <title>Análise EJA Modular — Encerramento de notas</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -770,9 +770,9 @@
   <div id="vercelAviso" style="display:none;background:#fee2e2;color:#991b1b;padding:12px 16px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:bold;">Erro ao carregar bibliotecas externas. Verifique a conexão e tente atualizar a página.</div>
 
   <header>
-    <h1>Análise EJA - N1 do 4º Bimestre e Médias do 3º Trimestre</h1>
-    <p><strong>Foco de novembro:</strong> acompanhar a N1 do 4º bimestre e verificar as médias incompletas ou abaixo de 6,0 para recuperação no 3º trimestre.</p>
-    <p>Identifica automaticamente Etapa, Módulo e Alfabetiza.</p>
+    <h1>Análise EJA Modular — Encerramento de notas</h1>
+    <p><strong>Foco de dezembro:</strong> conferir as notas e médias pendentes do módulo.</p>
+    <p>Versão para boletins da EJA Modular.</p>
   </header>
   <main>
     <section class="card" id="calendariosIniciais">
@@ -804,7 +804,7 @@
           <div class="julhoHeader">
             <div>
               <h4>Novembro em destaque</h4>
-              <p>Foco: N1 do 4º bimestre</p>
+              <p>Foco: N1 do 2º bimestre</p>
             </div>
             <span class="tagAtual">MÊS EM DESTAQUE</span>
           </div>
@@ -840,7 +840,7 @@
             </div>
           </div>
 
-          <div class="julhoResumo"><strong>Resumo:</strong> em novembro, o foco é a N1 do 4º bimestre, aplicada de 10 a 14. As médias para recuperação no 3º trimestre seguem o critério da imagem: (1ªMTF + 2ªMTF) ÷ 2, com média mínima 6,0.</div>
+          <div class="julhoResumo"><strong>Encerramento:</strong> conferir as notas dos dois bimestres e a média do módulo. Consulte o calendário oficial para os prazos.</div>
         </div>
       </div>
     </section>
@@ -851,14 +851,14 @@
       <input id="filtro" type="hidden" value="TODOS">
       <button id="btnAnalisar">Analisar boletim</button>
       <div id="status" class="status"></div>
-      <p class="small">Critério: a aplicação acompanha a <strong>N1 do 4º bimestre</strong>. Para a recuperação do 3º trimestre, calcula <strong>(1ªMTF + 2ªMTF) ÷ 2</strong>; média abaixo de 6,0 indica recuperação e ausência de uma das duas notas é marcada como incompleta. Se o boletim não trouxer as colunas MTF, o relatório informa que não há dados para esse cálculo. Alunos sem nota válida ou somente com zero ficam listados à parte.</p>
+      <p class="small">Critério: campos vazios de N1, N2, MB dos dois bimestres e MM. Boletins sem notas ou somente zero são listados à parte. RM e PFM não são pendências universais.</p>
     </section>
 
     <section id="results" class="hidden">
       <div id="reportArea">
         <section class="card">
           <h1 style="margin-top:0">Análise EJA - Boletins Bimestrais</h1>
-          <p><strong>Foco:</strong> N1 do 4º bimestre e carências de média para recuperação no 3º trimestre.</p>
+          <p><strong>Foco:</strong> Pendências de notas e médias do módulo.</p>
           <div id="turmaTitulo" class="turmaTitulo">TURMA:</div>
           <div id="tipoTitulo" class="small">Tipo:</div>
         </section>
@@ -866,8 +866,8 @@
         <section class="card destaque" id="relatorioPendencias">
           <div class="sectionTag">RELATÓRIO ACIMA</div>
           <h2>Alunos com carência de notas</h2>
-          <p>Lista de alunos com falta de lançamento na N1 do 4º bimestre.</p>
-          <div id="listaPendencias" class="faltandoBox"></div>
+          <p>Clique no estudante para visualizar somente os campos em branco. Zero é nota registrada.</p>
+          <div id="metricasPend" class="grid"></div><div class="filterBar"><select id="campoPend"><option value="">Todos os campos</option></select><select id="discPend"><option value="">Todos os componentes</option></select><input id="nomePend" placeholder="Buscar estudante"><button id="pdfPend" type="button">PDF das pendências</button></div><div id="listaPendencias" class="faltandoBox"></div>
         </section>
         <section class="card alertaNm3" id="relatorioSemNotaValida">
           <div class="sectionTag">SEM NOTA VÁLIDA</div>
@@ -877,7 +877,7 @@
         </section>
         <section class="card destaque" id="relatorioAbaixoMedia">
           <div class="sectionTag">4º BIMESTRE</div>
-          <h2>Alunos com N1 do 4º bimestre abaixo de 6,0</h2>
+          <h2>Alunos com N1 do 2º bimestre abaixo de 6,0</h2>
           <p>Identifica os estudantes e componentes com nota N1 inferior à média de aprovação.</p>
           <div id="avisoN1B4" class="aviso"></div>
           <div id="listaAbaixoMedia"></div>
@@ -888,20 +888,6 @@
           <div id="listaRankingFaltas"></div>
         </section>
 
-        <section class="card destaque" id="relatorioMediaTrimestre">
-          <div class="sectionTag">RECUPERAÇÃO NO 3º TRIMESTRE</div>
-          <h2>Médias parciais do 3º trimestre</h2>
-          <p>Regra: (1ªMTF + 2ªMTF) ÷ 2. Médias abaixo de 6,0 ficam em recuperação; se faltar um dos valores, a média fica incompleta.</p>
-          <div class="grid">
-            <div class="metric"><span>Alunos com média abaixo de 6</span><b id="totalMedia3Abaixo">0</b></div>
-            <div class="metric"><span>Disciplinas abaixo de 6</span><b id="totalComp3Abaixo">0</b></div>
-            <div class="metric"><span>Médias calculadas</span><b id="totalMedia3Calculadas">0</b></div>
-            <div class="metric"><span>Médias incompletas</span><b id="totalMedia3Incompletas">0</b></div>
-          </div>
-          <div id="avisoMediaTrimestre" class="aviso"></div>
-          <div id="listaMediaTrimestre"></div>
-        </section>
-
         <section class="card">
           <h2>Resumo geral da turma</h2>
           <div class="grid">
@@ -910,9 +896,9 @@
             <div class="metric"><span>Críticos</span><b id="totalCriticos">0</b></div>
             <div class="metric"><span>Atenção</span><b id="totalAtencao">0</b></div>
             <div class="metric"><span>Regulares</span><b id="totalRegulares">0</b></div>
-            <div class="metric"><span>Disciplinas com N1 4ºB abaixo de 6</span><b id="totalAbaixo6">0</b></div>
+            <div class="metric"><span>Disciplinas com N1 2ºB abaixo de 6</span><b id="totalAbaixo6">0</b></div>
             <div class="metric"><span>Faltas em risco</span><b id="totalFaltasRisco">0</b></div>
-            <div class="metric"><span>Sem N1 4ºB</span><b id="totalSemN1B4">0</b></div>
+            <div class="metric"><span>Sem N1 2ºB</span><b id="totalSemN1B4">0</b></div>
           </div>
         </section>
 
@@ -947,7 +933,7 @@
               <tr>
                 <th>Aluno</th>
                 <th>Situação</th>
-                <th>N1 4ºB lançadas</th>
+                <th>N1 2ºB lançadas</th>
                 <th>Disciplinas abaixo de 6,0</th>
                 <th>Faltas em risco</th>
                 <th>Observação</th>
@@ -972,7 +958,7 @@
     let alunosIgnorados = [];
     let alunosSemNotaValida = [];
     let filtroAtual = 'TODOS';
-    const ADMIN_CODES = ['TT', 'CA', 'N/D', 'DE', 'TR', 'TO', 'DU', 'CANCELADO', 'TRANSFERIDO'];
+    const ADMIN_CODES = ['TT', 'CA', 'N/D', 'DE', 'TR', 'TO', 'DU', 'CANCELADO', 'TRANSFERIDO', 'AB', 'FA'];
     const MEDIA_MINIMA_APROVACAO = 6;
     const LIMITE_FALTAS_ATENCAO = 10;
     const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
@@ -1065,37 +1051,21 @@
       };
     }
     function parseRows(items) {
-      const rowNums = items.filter(i => i.x < 35 && /^\d{1,2}$/.test(i.str)).map(i => ({ n: Number(i.str), y: i.y })).filter(r => r.n >= 1 && r.n <= 35);
-      const unique = []; const seen = new Set(); rowNums.sort((a, b) => a.n - b.n).forEach(r => { if (!seen.has(r.n)) { seen.add(r.n); unique.push(r) } });
-      const cols = findHeaderColumns(items, unique);
-      const rows = [];
-      for (let idx = 0; idx < unique.length; idx++) {
-        const r = unique[idx], next = unique[idx + 1];
-        let low = r.y - 8, high = r.y + 8;
-        if (next) {
-          low = Math.min(r.y, next.y) + 1; high = Math.max(r.y, next.y) - 1;
-          if (Math.abs(r.y - next.y) > 10) { low = r.y - 5; high = r.y + 5 }
-        }
-        const bandItems = items.filter(i => i.y >= Math.min(low, high) - 1 && i.y <= Math.max(low, high) + 1);
-        const rowItems = items.filter(i => Math.abs(i.y - r.y) <= 4);
-        const firstColX = cols.mb1?.x || cols.n1b4?.x || 235;
-        const discParts = bandItems
-          .filter(i => i.x >= 35 && i.x <= Math.max(190, firstColX - 25))
-          .sort((a, b) => Math.abs(a.y - b.y) > 2 ? (b.y - a.y) : (a.x - b.x))
-          .map(i => i.str);
-        let disciplina = clean(discParts.join(' '));
-        if (!disciplina || /Disciplinas/i.test(disciplina)) continue;
-        let n1b1 = cols.n1b1 ? valueIn(rowItems, cols.n1b1.left, cols.n1b1.right) : null;
-        let mb1 = cols.mb1 ? valueIn(rowItems, cols.mb1.left, cols.mb1.right) : null;
-        let n1b2 = cols.n1b2 ? valueIn(rowItems, cols.n1b2.left, cols.n1b2.right) : null;
-        let n1b4 = cols.n1b4 ? valueIn(rowItems, cols.n1b4.left, cols.n1b4.right) : null;
-        let mtf1 = cols.mtf1 ? valueIn(rowItems, cols.mtf1.left, cols.mtf1.right) : null;
-        let mtf2 = cols.mtf2 ? valueIn(rowItems, cols.mtf2.left, cols.mtf2.right) : null;
-        const rf = statusIn(rowItems);
-        const faltas = faltasIn(rowItems);
-        rows.push({ n: r.n, disciplina, n1b1, mb1, n1b2, n1b4, mtf1, mtf2, mtfDisponivel: cols.mtfDisponivel, msfDisponivel: cols.msfDisponivel, faltas, rf });
-      }
-      return rows;
+      const nums=items.filter(i=>i.x<35 && /^\d{1,2}$/.test(i.str)).sort((a,b)=>b.y-a.y);
+      const first=nums.find(i=>i.str==='1'); if(!first)return [];
+      const labels=items.filter(i=>i.y>first.y+3 && i.y<first.y+30 && /^(N1|N2|[12][ªº°]?MB|[12][ªº°]?TF|MM|RM|MPM|PFM|MFM|TGF|RF)$/i.test(norm(i.str))).sort((a,b)=>a.x-b.x);
+      const keys=['n1b1','n2b1','mb1','tf1','n1b2','n2b2','mb2','tf2','mm','rm','mpm','pfm','mfm','faltas','rf'];
+      if(labels.length!==15 || labels.filter(i=>norm(i.str)==='N1').length!==2 || !labels.some(i=>norm(i.str)==='MM')) throw Error('Modelo incompatível: utilize o boletim EJA Modular com dois bimestres.');
+      const rows=[]; let expected=1;
+      for(const r of nums.filter(i=>i.y<=first.y+1)){
+        if(Number(r.str)!==expected)continue;
+        const line=items.filter(i=>Math.abs(i.y-r.y)<=4);
+        const disciplina=clean(line.filter(i=>i.x>=35 && i.x<labels[0].x-12).sort((a,b)=>a.x-b.x).map(i=>i.str).join(' '));
+        if(!disciplina)continue;
+        const obj={n:expected++,disciplina};
+        labels.forEach((c,j)=>{const left=j?(labels[j-1].x+c.x)/2:c.x-10;const right=j<14?(c.x+labels[j+1].x)/2:c.x+20;const cell=line.filter(i=>i.x>=left&&i.x<right);obj[keys[j]]=j===14?norm(cell.map(i=>i.str).join(' ')):valueIn(cell,left,right);});
+        obj.n1b4=obj.n1b2;obj.mtf1=null;obj.mtf2=null;obj.mtfDisponivel=false;obj.msfDisponivel=false;rows.push(obj);
+      }return rows;
     }
     async function extrairAlunos(file) {
       const buffer = await file.arrayBuffer(); const pdf = await pdfjsLib.getDocument({ data: buffer }).promise; const alunos = [];
@@ -1108,17 +1078,17 @@
       // na lista de "Alunos sem lançamento de notas" e não no detalhamento principal.
       const linhas = (a.rows || []);
       if (!linhas.length) return false;
-      return !linhas.some(r => r.n1b1 !== null || r.mb1 !== null || r.n1b2 !== null || r.n1b4 !== null);
+      return !linhas.some(r => camposPend.some(([k])=>r[k] !== null));
     }
 
     function alunoSemNotaValidaOuZero(a) {
       // Identifica alunos sem nota válida: todos os componentes estão sem lançamento
-      // ou possuem apenas nota 0 nas notas disponíveis, incluindo a N1 do 4º bimestre.
+      // ou possuem apenas nota 0 nas notas disponíveis, incluindo a N1 do 2º bimestre.
       const linhas = (a.rows || []).filter(r => !ADMIN_CODES.includes(norm(r.rf)));
       const base = linhas.length ? linhas : (a.rows || []);
       if (!base.length) return false;
       return !base.some(r => {
-        const notas = [r.n1b1, r.mb1, r.n1b2, r.n1b4].filter(v => v !== null);
+        const notas = camposPend.map(([k])=>r[k]).filter(v => v !== null);
         return notas.some(v => Number(v) > 0);
       });
     }
@@ -1166,10 +1136,10 @@
         else if (semN1b4.length) situacao = 'ATENCAO';
         const obs = [];
         if (situacao === 'ADMIN') obs.push('Aluno sem componente ativo para análise ou apenas com situação administrativa.');
-        if (semN1b4.length) obs.push(`${semN1b4.length} disciplina(s) sem N1 do 4º bimestre.`);
+        if (semN1b4.length) obs.push(`${semN1b4.length} disciplina(s) sem N1 do 2º bimestre.`);
         if (abaixo6.length) obs.push(`${abaixo6.length} nota(s) N1 abaixo da média mínima.`);
         if (faltasAltas.length) obs.push(`Componentes com faltas acima do limite: ${faltasAltas.map(f => `${f.disciplina} (${f.faltas})`).join('; ')}.`);
-        if (!obs.length) obs.push('N1 do 4º bimestre lançada nos componentes ativos, sem nota abaixo de 6,0.');
+        if (!obs.length) obs.push('N1 do 2º bimestre lançada nos componentes ativos, sem nota abaixo de 6,0.');
         return { ...a, ativos, admins, totalComp, lancN1b4, semN1b4, abaixo6, faltasAltas, situacao, obs: obs.join(' ') };
       });
     }
@@ -1322,8 +1292,6 @@
       $('turmaTitulo').textContent = `TURMA: ${turma}`; $('tipoTitulo').textContent = `Tipo identificado: ${tipo}`;
       const ativos = dados.filter(d => d.situacao !== 'ADMIN');
       $('totalAlunos').textContent = dados.length + alunosIgnorados.length; $('totalAtivos').textContent = ativos.length; $('totalCriticos').textContent = dados.filter(d => d.situacao === 'CRITICO').length; $('totalAtencao').textContent = dados.filter(d => d.situacao === 'ATENCAO').length; $('totalRegulares').textContent = dados.filter(d => d.situacao === 'REGULAR').length; $('totalAbaixo6').textContent = dados.filter(d => d.abaixo6 && d.abaixo6.length).length; $('totalFaltasRisco').textContent = dados.filter(d => d.faltasAltas && d.faltasAltas.length).length; $('totalSemN1B4').textContent = dados.filter(d => d.semN1b4.length).length;
-      const pend = dados.filter(d => d.semN1b4.length);
-      $('listaPendencias').innerHTML = pend.length ? `<p><strong>${pend.length} aluno(s) com pendência de notas</strong></p><table><thead><tr><th>Aluno</th><th>Situação</th><th>Sem N1 4ºB</th></tr></thead><tbody>${pend.map(d => `<tr><td><strong>${d.aluno}</strong></td><td><span class="badge ${badgeClass(d.situacao)}">${statusNome(d.situacao)}</span></td><td class="disciplinas">${listaComponentes(d.semN1b4)}</td></tr>`).join('')}</tbody></table>` : '<p><span class="badge ok">Nenhuma pendência de N1 do 4º bimestre encontrada.</span></p>';
       if ($('listaSemNotaValida')) {
         $('listaSemNotaValida').innerHTML = alunosSemNotaValida.length
           ? `<p><strong>${alunosSemNotaValida.length} aluno(s) sem nota válida ou somente com zero</strong></p><table><thead><tr><th>Aluno</th><th>Situação identificada</th></tr></thead><tbody>${alunosSemNotaValida.map(a => `<tr><td><strong>${a.aluno}</strong></td><td>${a.motivo}</td></tr>`).join('')}</tbody></table>`
@@ -1334,13 +1302,13 @@
       const n1Lancadas = ativos.reduce((total, d) => total + d.lancN1b4, 0);
       if ($('avisoN1B4')) {
         $('avisoN1B4').innerHTML = n1Lancadas === 0
-          ? `<p class="badge atencao">O boletim não apresenta lançamentos da N1 do 4º bimestre: 0 de ${componentesAtivos} componentes ativos com nota. Assim, não há notas abaixo de 6,0 a identificar; os alunos com N1 pendente estão listados acima.</p>`
+          ? `<p class="badge atencao">O boletim não apresenta lançamentos da N1 do 2º bimestre: 0 de ${componentesAtivos} componentes ativos com nota. Assim, não há notas abaixo de 6,0 a identificar; os alunos com N1 pendente estão listados acima.</p>`
           : `<p class="badge ${abaixoMedia.length ? 'risco' : 'ok'}">${n1Lancadas} de ${componentesAtivos} componentes ativos têm N1 lançada. ${abaixoMedia.length} aluno(s) têm ao menos uma nota abaixo de 6,0.</p>`;
       }
       if ($('listaAbaixoMedia')) {
         $('listaAbaixoMedia').innerHTML = abaixoMedia.length
-          ? `<table><thead><tr><th>Aluno</th><th>Componentes com N1 do 4º bimestre abaixo de 6,0</th></tr></thead><tbody>${abaixoMedia.map(d => `<tr><td><strong>${d.aluno}</strong></td><td class="disciplinas">${listaAbaixo6(d.abaixo6)}</td></tr>`).join('')}</tbody></table>`
-          : '<p><span class="badge ok">Nenhum aluno com N1 do 4º bimestre abaixo de 6,0.</span></p>';
+          ? `<table><thead><tr><th>Aluno</th><th>Componentes com N1 do 2º bimestre abaixo de 6,0</th></tr></thead><tbody>${abaixoMedia.map(d => `<tr><td><strong>${d.aluno}</strong></td><td class="disciplinas">${listaAbaixo6(d.abaixo6)}</td></tr>`).join('')}</tbody></table>`
+          : '<p><span class="badge ok">Nenhum aluno com N1 do 2º bimestre abaixo de 6,0.</span></p>';
       }
       const rankingFaltas = montarRankingFaltas(dados);
       if ($('listaRankingFaltas')) {
@@ -1348,7 +1316,7 @@
           ? `<table><thead><tr><th>Posição</th><th>Aluno</th><th>Total de faltas</th></tr></thead><tbody>${rankingFaltas.map((a, i) => `<tr><td>${i + 1}º</td><td><strong>${a.aluno}</strong></td><td>${a.faltas}</td></tr>`).join('')}</tbody></table>`
           : '<p><span class="badge atencao">Nenhum aluno encontrado para compor o ranking.</span></p>';
       }
-      renderMediasTerceiroTrimestre(analisarMediasTerceiroTrimestre([...dados, ...alunosIgnorados]));
+      renderPendenciasModulares();
       atualizarIndicadoresPedagogicos(dados);
       const tbody = $('tbody'); tbody.innerHTML = '';
       dados.filter(passaFiltro).forEach(d => { const cls = badgeClass(d.situacao); const sit = statusNome(d.situacao); const tr = document.createElement('tr'); tr.innerHTML = `<td><strong>${d.aluno}</strong><div class="small">${d.totalComp} componente(s) ativo(s) lido(s)</div></td><td><span class="badge ${cls}">${sit}</span></td><td><span class="badge ${d.semN1b4.length ? 'atencao' : 'ok'}">${d.lancN1b4}/${d.totalComp}</span></td><td class="disciplinas">${listaAbaixo6(d.abaixo6)}</td><td class="disciplinas">${listaFaltas(d.faltasAltas)}</td><td>${d.obs}</td>`; tbody.appendChild(tr); });
@@ -1533,14 +1501,14 @@
       });
       y = doc.lastAutoTable.finalY + 7;
 
-      // Alunos com N1 do 4º bimestre abaixo da média
-      y = titulo('Alunos com N1 do 4º Bimestre Abaixo de 6,0', y, [146, 64, 14]);
+      // Alunos com N1 do 2º bimestre abaixo da média
+      y = titulo('Alunos com N1 do 2º Bimestre Abaixo de 6,0', y, [146, 64, 14]);
       const abaixoMediaPdf = ativos.filter(d => d.abaixo6 && d.abaixo6.length);
       doc.autoTable({
         ...tableTheme([146, 64, 14]),
         startY: y,
-        head: [['Aluno', 'Componentes com N1 do 4º bimestre abaixo de 6,0']],
-        body: abaixoMediaPdf.length ? abaixoMediaPdf.map(d => [safeText(d.aluno), listaAbaixo6Pdf(d.abaixo6)]) : [['Nenhum aluno com N1 do 4º bimestre abaixo de 6,0.', '-']],
+        head: [['Aluno', 'Componentes com N1 do 2º bimestre abaixo de 6,0']],
+        body: abaixoMediaPdf.length ? abaixoMediaPdf.map(d => [safeText(d.aluno), listaAbaixo6Pdf(d.abaixo6)]) : [['Nenhum aluno com N1 do 2º bimestre abaixo de 6,0.', '-']],
         columnStyles: { 0: { cellWidth: 75 }, 1: { cellWidth: 'auto' } }
       });
       y = doc.lastAutoTable.finalY + 7;
@@ -1556,7 +1524,7 @@
       }
       y = doc.lastAutoTable.finalY + 7;
 
-      // Disciplinas com maior dificuldade, calculadas com a N1 do 4º bimestre
+      // Disciplinas com maior dificuldade, calculadas com a N1 do 2º bimestre
       const mapa = new Map();
       ativos.forEach(d => {
         (d.ativos || []).forEach(r => {
@@ -1584,19 +1552,14 @@
       y = doc.lastAutoTable.finalY + 7;
 
       // Carência de notas
-      const pend = dadosGerados.filter(d => d.semN1b4 && d.semN1b4.length);
+      const pend = linhasPend();
       y = titulo('Alunos com Carência de Notas', y, [146, 64, 14]);
       doc.autoTable({
         ...tableTheme([146, 64, 14]),
         startY: y,
-        head: [['Aluno', 'Situação', 'N1 4ºB lançadas', 'Componentes sem N1 4ºB']],
-        body: pend.length ? pend.map(d => [
-          safeText(d.aluno),
-          statusNome(d.situacao),
-          `${d.lancN1b4}/${d.totalComp}`,
-          listaComponentesPdf(d.semN1b4)
-        ]) : [['Nenhuma pendência de N1 do 4º bimestre encontrada.', '-', '-', '-']],
-        columnStyles: { 0: { cellWidth: 60 }, 1: { cellWidth: 28, halign: 'center' }, 2: { cellWidth: 35, halign: 'center' }, 3: { cellWidth: 'auto' } }
+        head: [['Aluno','Componente','Campos pendentes']],
+        body: pend.length ? pend.map(d=>[d.aluno,d.disciplina,d.campos.map(k=>rotulo(k)).join(', ')]) : [['Nenhuma pendência','-','-']]
+
       });
       y = doc.lastAutoTable.finalY + 7;
 
@@ -1605,7 +1568,7 @@
       doc.autoTable({
         ...tableTheme([15, 47, 102]),
         startY: y,
-        head: [['Aluno', 'Situação', 'N1 4ºB', 'Média N1 4ºB', 'Faltas', 'Disciplinas abaixo de 6', 'Faltas em risco', 'Observação']],
+        head: [['Aluno', 'Situação', 'N1 2ºB', 'Média N1 2ºB', 'Faltas', 'Disciplinas abaixo de 6', 'Faltas em risco', 'Observação']],
         body: dadosGerados.map(d => [
           safeText(d.aluno),
           statusNome(d.situacao),
@@ -1642,6 +1605,16 @@
       doc.save(`relatorio_eja_organizado_${nomeTurma}.pdf`);
     }
     document.addEventListener('click', ev => { if (ev.target && ev.target.id === 'btnPdf') gerarPdfOrganizado() });
+
+    const camposPend=[['n1b1','N1 · 1ºB'],['n2b1','N2 · 1ºB'],['mb1','1ªMB'],['n1b2','N1 · 2ºB'],['n2b2','N2 · 2ºB'],['mb2','2ªMB'],['mm','MM']];
+    const rotulo=k=>camposPend.find(c=>c[0]===k)?.[1]||k;
+    const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function linhasPend(){return dadosGerados.filter(a=>!alunoSemNotaValidaOuZero(a)).flatMap(a=>a.ativos.map(r=>({aluno:a.aluno,disciplina:r.disciplina,campos:camposPend.filter(([k])=>r[k]===null).map(([k])=>k)}))).filter(r=>r.campos.length);}
+    function filtradasPend(){return linhasPend().filter(r=>(!$('campoPend').value||r.campos.includes($('campoPend').value))&&(!$('discPend').value||r.disciplina===$('discPend').value)&&norm(r.aluno).includes(norm($('nomePend').value))).map(r=>({...r,campos:$('campoPend').value?r.campos.filter(k=>k===$('campoPend').value):r.campos}));}
+    function desenharPend(){const rows=filtradasPend(), groups=new Map();for(const r of rows){if(!groups.has(r.aluno))groups.set(r.aluno,[]);groups.get(r.aluno).push(r);} $('listaPendencias').innerHTML=`<p><strong>${groups.size} estudante(s) • ${rows.reduce((n,r)=>n+r.campos.length,0)} campos pendentes</strong></p>`+[...groups].sort((a,b)=>b[1].reduce((n,r)=>n+r.campos.length,0)-a[1].reduce((n,r)=>n+r.campos.length,0)).map(([nome,rs])=>`<details style="background:white;border:1px solid #dbe3ee;border-radius:10px;margin:8px 0;padding:12px"><summary style="cursor:pointer;font-weight:bold">${esc(nome)} <span class="badge atencao">${rs.length} componentes</span></summary><table><thead><tr><th>Componente</th><th>Pendências</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(r.disciplina)}</td><td>${r.campos.map(k=>`<span class="badge risco">${esc(rotulo(k))}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></details>`).join('');}
+    function renderPendenciasModulares(){const rows=linhasPend();$('metricasPend').innerHTML=[['Estudantes com pendências',new Set(rows.map(r=>r.aluno)).size],...camposPend.map(([k,l])=>[l,rows.filter(r=>r.campos.includes(k)).length])].map(([l,n])=>`<div class="metric"><span>${l}</span><b>${n}</b></div>`).join('');$('campoPend').innerHTML='<option value="">Todos os campos</option>'+camposPend.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');$('discPend').innerHTML='<option value="">Todos os componentes</option>'+[...new Set(rows.map(r=>r.disciplina))].sort().map(d=>`<option>${esc(d)}</option>`).join('');desenharPend();}
+    ['campoPend','discPend','nomePend'].forEach(id=>$(id).addEventListener('input',desenharPend));
+    $('pdfPend').addEventListener('click',()=>{if(!window.jspdf)return alert('Biblioteca PDF indisponível.');const doc=new window.jspdf.jsPDF();doc.setFontSize(14);doc.text('EJA Modular - Pendências de notas',14,16);doc.setFontSize(9);doc.text(dadosGerados[0]?.turma||'',14,23);doc.autoTable({startY:29,head:[['Estudante','Componente','Pendências']],body:filtradasPend().map(r=>[r.aluno,r.disciplina,r.campos.map(rotulo).join(', ')])});doc.save('pendencias_eja_modular.pdf');});
     $('btnAnalisar').addEventListener('click', async () => { const file = $('pdfFile').files[0]; if (!file) { $('status').textContent = 'Selecione o PDF do boletim.'; return } $('status').textContent = 'Lendo PDF e identificando alunos...'; $('results').classList.add('hidden'); try { const alunos = await extrairAlunos(file); if (!alunos.length) { $('status').innerHTML = '<div class="aviso">Não consegui identificar alunos no PDF. Confira se o arquivo é o boletim gerado pelo ISEDUC.</div>'; return } const dados = analisar(alunos); render(dados); $('status').textContent = `Análise concluída: ${dados.length} aluno(s) considerado(s) no relatório. ${alunosSemNotaValida.length} aluno(s) sem nota válida ou somente com zero foram listados à parte.`; if (alunosSemNotaValida.length) { const linhaNomes = document.createElement('div'); linhaNomes.style.marginTop = '4px'; const nomes = alunosSemNotaValida.map(a => clean(a.aluno)).filter(Boolean); linhaNomes.textContent = `${nomes.length > 1 ? 'Alunos' : 'Aluno'} sem nota válida ou somente com zero: ${nomes.join('; ')}.`; $('status').appendChild(linhaNomes); } } catch (e) { console.error(e); $('status').innerHTML = `<div class="aviso">Erro ao analisar o PDF: ${e.message || e}</div>` } });
   </script>
 </body>
